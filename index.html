@@ -2,8 +2,7 @@
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#D8232A" />
     <meta
       name="description"
@@ -16,15 +15,697 @@
     />
     <meta property="og:type" content="website" />
     <title>ДО № 1 (ул. Удальцова, 40) — ЦОиС «Москва-98»</title>
+
+    <link rel="icon" type="image/png" href="img/logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="css/styles.css" />
   </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body id="top">
+    <!-- Интерактивный фон: реагирует на мышь/палец, см. js/main.js -->
+    <div class="bg" aria-hidden="true">
+      <div class="bg__spot"></div>
+      <div class="bg__blob bg__blob--1"></div>
+      <div class="bg__blob bg__blob--2"></div>
+      <div class="bg__blob bg__blob--3"></div>
+    </div>
+
+    <!-- ============================ HEADER ============================ -->
+    <header class="header" data-header>
+      <div class="container header__inner">
+        <a class="header__brand" href="#top">
+          <img
+            src="img/logo.png"
+            alt="ЦОиС «Москва-98»"
+            class="header__logo"
+            onerror="this.onerror=null;this.src='img/logo.svg'"
+          />
+          <span class="header__brand-text">
+            <span class="header__brand-kicker">Москва-98</span>
+            <span class="header__brand-title">Дошкольное отделение № 1</span>
+          </span>
+        </a>
+
+        <nav class="header__nav" aria-label="Основная навигация">
+          <a href="#about">О ДО № 1</a>
+          <a href="#advantages">Преимущества</a>
+          <a href="#groups">Группы</a>
+          <a href="#routine">Режим дня</a>
+          <a href="#staff">Педагоги</a>
+          <a href="#faq">Вопросы</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+
+        <div class="header__actions">
+          <a href="tel:+74994323901" class="header__phone">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +7 (499) 432-39-01
+          </a>
+          <a
+            class="btn btn--primary btn--sm"
+            href="https://forms.gle/3SGP6vu5XRc3QVpL7"
+            target="_blank"
+            rel="noopener"
+            >Записаться</a
+          >
+          <button
+            type="button"
+            class="header__menu-btn"
+            aria-label="Открыть меню"
+            aria-expanded="false"
+            aria-controls="mobileNav"
+            data-menu-toggle
+          >
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="header__mobile" id="mobileNav" hidden>
+        <div class="container header__mobile-inner">
+          <a href="#about">О ДО № 1</a>
+          <a href="#advantages">Преимущества</a>
+          <a href="#groups">Группы</a>
+          <a href="#routine">Режим дня</a>
+          <a href="#staff">Педагоги</a>
+          <a href="#faq">Вопросы</a>
+          <a href="#contacts">Контакты</a>
+          <a
+            class="btn btn--primary"
+            href="https://forms.gle/3SGP6vu5XRc3QVpL7"
+            target="_blank"
+            rel="noopener"
+            >Записаться</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ============================ HERO ============================ -->
+      <section class="hero">
+        <div class="hero__bg">
+          <video
+            class="hero__video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster="https://images.pexels.com/videos/3196284/free-video-3196284.jpg?auto=compress&cs=tinysrgb&w=1920"
+          >
+            <source
+              src="https://videos.pexels.com/video-files/3196284/3196284-hd_1920_1080_25fps.mp4"
+              type="video/mp4"
+            />
+          </video>
+          <div class="hero__overlay"></div>
+        </div>
+
+        <div class="container hero__grid">
+          <div class="hero__text">
+            <span class="eyebrow">ГБОУ ЦОиС «Москва-98» Москомспорта</span>
+            <h1 class="hero__title">
+              Дошкольное отделение
+              <span class="t-red">№&nbsp;1</span>
+              <span class="hero__subtitle">ул. Удальцова, д. 40</span>
+            </h1>
+            <p class="hero__lead">
+              Детский сад в составе центра образования и спорта «Москва-98».
+              Принимаем детей с 1,6 до 7 лет — шесть возрастных групп,
+              собственная спортивная инфраструктура, бережная адаптация.
+            </p>
+            <div class="hero__buttons">
+              <a
+                class="btn btn--primary"
+                href="https://forms.gle/3SGP6vu5XRc3QVpL7"
+                target="_blank"
+                rel="noopener"
+              >
+                Записаться
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a class="btn btn--outline" href="#groups">Наши группы</a>
+            </div>
+            <div class="hero__meta">
+              <span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                г. Москва, ул. Удальцова, д. 40
+              </span>
+              <a href="tel:+74994323901">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                +7 (499) 432-39-01
+              </a>
+            </div>
+          </div>
+
+          <div class="hero__card">
+            <div class="hero__card-inner">
+              <img
+                src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=80"
+                alt="Воспитанники ДО № 1"
+                class="hero__photo"
+                loading="eager"
+              />
+              <div class="hero__badge">
+                <span class="hero__badge-kicker">Приём заявок открыт</span>
+                <strong>6 групп · возраст 1,6 – 7 лет</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ ABOUT ============================ -->
+      <section class="section section--white" id="about">
+        <div class="container two-col">
+          <div class="two-col__left">
+            <span class="eyebrow">О дошкольном отделении</span>
+            <h2 class="section__title">
+              Государственный детский сад со спортивным характером
+            </h2>
+            <p class="section__lead">
+              ДО № 1 входит в ГБОУ «Центр образования и спорта „Москва-98“»
+              Москомспорта. Работаем с детьми с полутора до семи лет, готовим
+              к школе через игру, движение и живой интерес.
+            </p>
+            <blockquote class="quote">
+              «В отделении работают квалифицированные воспитатели — педагоги
+              с профильным образованием и многолетним опытом».
+            </blockquote>
+          </div>
+          <div class="two-col__right cards-grid cards-grid--2">
+            <article class="card">
+              <span class="card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></svg>
+              </span>
+              <h3 class="card__title">Часть комплекса «Москва-98»</h3>
+              <p class="card__text">
+                Детский сад, начальная школа, профильные классы и спортивные
+                секции — в одной структуре.
+              </p>
+            </article>
+            <article class="card">
+              <span class="card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </span>
+              <h3 class="card__title">Внимание к каждому ребёнку</h3>
+              <p class="card__text">
+                Темп и задачи подбираются по возрасту и особенностям. Воспитатель
+                знает каждого.
+              </p>
+            </article>
+            <article class="card">
+              <span class="card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </span>
+              <h3 class="card__title">Закрытая территория</h3>
+              <p class="card__text">
+                Пропускной режим, медицинский кабинет, видеонаблюдение,
+                оборудованная прогулочная зона.
+              </p>
+            </article>
+            <article class="card">
+              <span class="card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              </span>
+              <h3 class="card__title">Переход в школу без стресса</h3>
+              <p class="card__text">
+                Выпускники ДО № 1 продолжают обучение в начальной школе
+                «Москва-98» — в знакомой среде.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================= ADVANTAGES ========================= -->
+      <section class="section section--cream" id="advantages">
+        <div class="container">
+          <div class="section__head">
+            <span class="eyebrow">Что отличает ДО № 1</span>
+            <h2 class="section__title">Что получают воспитанники и родители</h2>
+            <p class="section__lead">
+              Не просто детский сад, а первая ступень в маршруте «детский сад →
+              школа → секция». Ниже — о практической стороне.
+            </p>
+          </div>
+
+          <div class="cards-grid cards-grid--3 section__body">
+            <article class="feature">
+              <span class="feature__icon">01</span>
+              <h3>Единый образовательный маршрут</h3>
+              <p>
+                Детский сад — часть ЦОиС «Москва-98». После выпуска ребёнок
+                продолжает обучение в начальной школе, профильных классах
+                и секциях.
+              </p>
+            </article>
+            <article class="feature">
+              <span class="feature__icon">02</span>
+              <h3>Спорт с первых лет</h3>
+              <p>
+                Ежедневная физкультура, доступ к инфраструктуре школы: плавание,
+                гимнастика, борьба, волейбол.
+              </p>
+            </article>
+            <article class="feature">
+              <span class="feature__icon">03</span>
+              <h3>Опытные воспитатели</h3>
+              <p>
+                Педагоги с профильным образованием и многолетним стажем работы
+                в государственных ДОО.
+              </p>
+            </article>
+            <article class="feature">
+              <span class="feature__icon">04</span>
+              <h3>Шесть возрастных групп</h3>
+              <p>
+                От 1 года 6 месяцев до 7 лет. Комфортная наполняемость,
+                адаптационный период для младших.
+              </p>
+            </article>
+            <article class="feature">
+              <span class="feature__icon">05</span>
+              <h3>Развивающая среда</h3>
+              <p>
+                Оборудованные группы, спортивный и музыкальный залы, собственная
+                прогулочная территория.
+              </p>
+            </article>
+            <article class="feature">
+              <span class="feature__icon">06</span>
+              <h3>Государственное учреждение</h3>
+              <p>
+                ГБОУ Москомспорта: прозрачная документация, лицензии, понятный
+                порядок зачисления.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================== GROUPS =========================== -->
+      <section class="section section--white" id="groups">
+        <div class="container">
+          <div class="section__head section__head--split">
+            <div>
+              <span class="eyebrow">Группы</span>
+              <h2 class="section__title">Шесть групп — от 1,6 до 7 лет</h2>
+              <p class="section__lead">
+                Зачисление — по возрасту на 1 сентября. Наличие мест уточняйте
+                у старшего воспитателя.
+              </p>
+            </div>
+            <a
+              class="btn btn--primary"
+              href="https://forms.gle/3SGP6vu5XRc3QVpL7"
+              target="_blank"
+              rel="noopener"
+              >Подать заявку</a
+            >
+          </div>
+
+          <div class="cards-grid cards-grid--3 section__body">
+            <article class="group-card">
+              <div class="group-card__head">
+                <div>
+                  <div class="group-card__num">Группа № 1</div>
+                  <h3>1-я младшая</h3>
+                </div>
+                <span class="pill">1,6 – 2,8 лет</span>
+              </div>
+              <p>Знакомство с садом, сенсорные игры, развитие речи и мелкой моторики.</p>
+            </article>
+            <article class="group-card">
+              <div class="group-card__head">
+                <div>
+                  <div class="group-card__num">Группа № 2</div>
+                  <h3>2-я младшая</h3>
+                </div>
+                <span class="pill">2,8 – 4 года</span>
+              </div>
+              <p>Первая самостоятельность, физкультура, музыка, элементы творчества.</p>
+            </article>
+            <article class="group-card">
+              <div class="group-card__head">
+                <div>
+                  <div class="group-card__num">Группа № 6</div>
+                  <h3>Средняя</h3>
+                </div>
+                <span class="pill">4 – 5 лет</span>
+              </div>
+              <p>Подвижные игры, логика, окружающий мир, коллективные занятия.</p>
+            </article>
+            <article class="group-card">
+              <div class="group-card__head">
+                <div>
+                  <div class="group-card__num">Группа № 5</div>
+                  <h3>Старшая</h3>
+                </div>
+                <span class="pill">5 – 6 лет</span>
+              </div>
+              <p>Грамота, счёт, проектная деятельность, регулярные спортивные занятия.</p>
+            </article>
+            <article class="group-card">
+              <div class="group-card__head">
+                <div>
+                  <div class="group-card__num">Группа № 3</div>
+                  <h3>Подготовительная</h3>
+                </div>
+                <span class="pill">6 – 7 лет</span>
+              </div>
+              <p>Подготовка к школе: чтение, математика, письмо, усидчивость.</p>
+            </article>
+            <article class="group-card">
+              <div class="group-card__head">
+                <div>
+                  <div class="group-card__num">Группа № 4</div>
+                  <h3>Подготовительная</h3>
+                </div>
+                <span class="pill">6 – 7 лет</span>
+              </div>
+              <p>Вторая подготовительная группа. Акцент на общении и школьной дисциплине.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================== GALLERY =========================== -->
+      <section class="section section--white" id="gallery">
+        <div class="container">
+          <div class="section__head">
+            <span class="eyebrow">Галерея</span>
+            <h2 class="section__title">Как проходит день в ДО № 1</h2>
+            <p class="section__lead">
+              Фотографии — из жизни воспитанников. Будут заменены на материалы
+              отделения.
+            </p>
+          </div>
+          <div class="gallery section__body">
+            <figure class="gallery__item gallery__item--lg">
+              <img src="https://images.unsplash.com/photo-1587652990054-0ed2e5c9d8d9?auto=format&fit=crop&w=900&q=80" alt="Дети в группе" loading="lazy" />
+            </figure>
+            <figure class="gallery__item">
+              <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80" alt="Занятия в группе" loading="lazy" />
+            </figure>
+            <figure class="gallery__item">
+              <img src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=900&q=80" alt="Физкультура" loading="lazy" />
+            </figure>
+            <figure class="gallery__item">
+              <img src="https://images.unsplash.com/photo-1560785496-3c9d27877182?auto=format&fit=crop&w=900&q=80" alt="Творчество" loading="lazy" />
+            </figure>
+            <figure class="gallery__item">
+              <img src="https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?auto=format&fit=crop&w=900&q=80" alt="Совместные проекты" loading="lazy" />
+            </figure>
+            <figure class="gallery__item">
+              <img src="https://images.unsplash.com/photo-1571210862729-78a52d3779a2?auto=format&fit=crop&w=900&q=80" alt="Прогулка" loading="lazy" />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================== ROUTINE =========================== -->
+      <section class="section section--slate" id="routine">
+        <div class="container two-col">
+          <div class="two-col__left">
+            <span class="eyebrow">Режим дня</span>
+            <h2 class="section__title t-red">
+              Ритм, к которому дети привыкают за неделю
+            </h2>
+            <p class="section__lead">
+              Ориентируемся на нормы СанПиН. День построен так, чтобы учёба,
+              игра, сон и прогулки чередовались без перегрузки.
+            </p>
+            <div class="info-chip">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <div>
+                <div class="info-chip__title">Режим работы</div>
+                <div class="info-chip__sub">Пн – Пт · 07:00 – 19:00</div>
+              </div>
+            </div>
+          </div>
+          <ol class="timeline two-col__right">
+            <li><span class="timeline__time">07:00 – 08:20</span><span class="timeline__text">Приём детей, утренняя зарядка</span></li>
+            <li><span class="timeline__time">08:20 – 09:00</span><span class="timeline__text">Завтрак</span></li>
+            <li><span class="timeline__time">09:00 – 10:40</span><span class="timeline__text">Развивающие занятия по возрасту</span></li>
+            <li><span class="timeline__time">10:40 – 12:15</span><span class="timeline__text">Прогулка, подвижные игры на воздухе</span></li>
+            <li><span class="timeline__time">12:15 – 13:00</span><span class="timeline__text">Обед</span></li>
+            <li><span class="timeline__time">13:00 – 15:00</span><span class="timeline__text">Дневной сон</span></li>
+            <li><span class="timeline__time">15:00 – 16:00</span><span class="timeline__text">Полдник, спокойные игры</span></li>
+            <li><span class="timeline__time">16:00 – 17:30</span><span class="timeline__text">Кружки, творчество, физкультура</span></li>
+            <li><span class="timeline__time">17:30 – 19:00</span><span class="timeline__text">Прогулка, уход домой</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============================ STAFF ============================ -->
+      <section class="section section--white" id="staff">
+        <div class="container two-col">
+          <div class="two-col__left">
+            <span class="eyebrow">Педагоги</span>
+            <h2 class="section__title">Команда, которой можно доверять</h2>
+            <p class="section__lead">
+              В ДО № 1 работают квалифицированные воспитатели с большим опытом.
+              Каждый педагог — профессионал, любящий детей и находящий
+              индивидуальный подход.
+            </p>
+            <ul class="bullets">
+              <li>Высшее педагогическое образование и регулярные аттестации</li>
+              <li>Опыт работы в государственных дошкольных учреждениях</li>
+              <li>Музыкальный руководитель, инструктор по физкультуре, логопед</li>
+              <li>Медицинский работник на территории отделения</li>
+            </ul>
+          </div>
+          <div class="two-col__right">
+            <div class="staff-card">
+              <div class="staff-card__avatar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+              </div>
+              <div>
+                <div class="staff-card__role">Старший воспитатель ДО № 1</div>
+                <h3>Маркова Наталья Алексеевна</h3>
+                <p>
+                  Ответит на вопросы о зачислении, адаптации, программе и режиме
+                  работы отделения.
+                </p>
+                <div class="staff-card__contacts">
+                  <a href="tel:+74994323901" class="chip">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    +7 (499) 432-39-01
+                  </a>
+                  <a href="mailto:MarkovaNA1@dfks.mos.ru" class="chip">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12a2 2 0 0 1-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    MarkovaNA1@dfks.mos.ru
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================== SPORTS =========================== -->
+      <section class="section section--cream">
+        <div class="container two-col">
+          <div class="two-col__left">
+            <span class="eyebrow">Спортшкола «Москва-98»</span>
+            <h2 class="section__title">
+              Секции, в которые могут продолжить ходить выпускники
+            </h2>
+            <p class="section__lead">
+              ЦОиС «Москва-98» развивает пять направлений подготовки. Дети
+              знакомятся с ними ещё в саду — на физкультуре и спортивных
+              праздниках.
+            </p>
+          </div>
+          <div class="two-col__right sports">
+            <div class="sports__item">Плавание</div>
+            <div class="sports__item">Синхронное плавание</div>
+            <div class="sports__item">Волейбол</div>
+            <div class="sports__item">Художественная гимнастика</div>
+            <div class="sports__item">Спортивная борьба</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ FAQ ============================ -->
+      <section class="section section--white" id="faq">
+        <div class="container two-col">
+          <div class="two-col__left">
+            <span class="eyebrow">Вопросы и ответы</span>
+            <h2 class="section__title">Коротко о главном</h2>
+            <p class="section__lead">
+              Если не нашли ответ — позвоните или оставьте заявку, свяжемся
+              в рабочий день.
+            </p>
+          </div>
+          <div class="faq two-col__right">
+            <details class="faq__item" open>
+              <summary>С какого возраста принимаете детей?</summary>
+              <p>От 1 года 6 месяцев до 7 лет. Распределение по группам — по возрасту на 1 сентября.</p>
+            </details>
+            <details class="faq__item">
+              <summary>Как записаться?</summary>
+              <p>Оставьте заявку на этой странице — специалист свяжется с вами в рабочее время и расскажет о документах и свободных местах.</p>
+            </details>
+            <details class="faq__item">
+              <summary>Есть ли спортивные занятия?</summary>
+              <p>Да. Отделение входит в спортшколу «Москва-98», поэтому физкультура и подвижные игры — ежедневная часть режима.</p>
+            </details>
+            <details class="faq__item">
+              <summary>Какой режим работы?</summary>
+              <p>Пятидневка с 07:00 до 19:00. Выходные — суббота, воскресенье и официальные праздники.</p>
+            </details>
+            <details class="faq__item">
+              <summary>Какие документы нужны для зачисления?</summary>
+              <p>Свидетельство о рождении, СНИЛС, полис ОМС, медкарта по форме 026/у, прививочный сертификат, паспорт родителя. Полный список направит специалист.</p>
+            </details>
+            <details class="faq__item">
+              <summary>Где находится отделение?</summary>
+              <p>Москва, ул. Удальцова, д. 40. Закрытая прогулочная территория, вход по пропуску.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ ENROLL ============================ -->
+      <section class="section section--red" id="enroll">
+        <div class="container two-col two-col--align-center">
+          <div class="two-col__left">
+            <span class="eyebrow eyebrow--on-red">Заявка</span>
+            <h2 class="section__title section__title--on-red">
+              Оставьте контакты — свяжемся в рабочий день
+            </h2>
+            <p class="section__lead section__lead--on-red">
+              Расскажем о свободных местах в группе по возрасту ребёнка, о
+              документах и порядке зачисления.
+            </p>
+            <ul class="bullets bullets--on-red">
+              <li>Консультация по возрасту ребёнка</li>
+              <li>Список документов — почтой или в мессенджере</li>
+              <li>Экскурсия по отделению по записи</li>
+            </ul>
+          </div>
+          <form class="form two-col__right" data-form novalidate>
+            <div class="form__grid">
+              <label>
+                <span>Ваше имя <em>*</em></span>
+                <input type="text" name="name" placeholder="Как к вам обращаться" required minlength="2" />
+              </label>
+              <label>
+                <span>Телефон <em>*</em></span>
+                <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required minlength="6" />
+              </label>
+              <label>
+                <span>Возраст ребёнка</span>
+                <input type="text" name="age" placeholder="Например, 4 года" />
+              </label>
+              <label>
+                <span>Удобное время звонка</span>
+                <input type="text" name="time" placeholder="Например, после 14:00" />
+              </label>
+            </div>
+            <label class="form__consent">
+              <input type="checkbox" name="consent" required />
+              <span>
+                Согласен(на) на обработку персональных данных в соответствии
+                с 152-ФЗ.
+              </span>
+            </label>
+            <p class="form__error" data-form-error hidden></p>
+            <button type="submit" class="btn btn--primary">
+              Отправить заявку
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+            <div class="form__success" data-form-success hidden>
+              <strong>Заявка принята.</strong>
+              Открыли официальную форму в новой вкладке — заполните её, чтобы
+              связаться с нами быстрее.
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- =========================== CONTACTS =========================== -->
+      <section class="section section--white" id="contacts">
+        <div class="container">
+          <div class="section__head">
+            <span class="eyebrow">Контакты</span>
+            <h2 class="section__title">Как нас найти</h2>
+            <p class="section__lead">
+              ДО № 1 располагается в шаговой доступности от метро Проспект
+              Вернадского. Вход на территорию — по пропуску.
+            </p>
+          </div>
+
+          <div class="contacts section__body">
+            <div class="contacts__list">
+              <a class="contact" href="https://yandex.ru/maps/?text=ул.%20Удальцова%2C%2040%2C%20Москва" target="_blank" rel="noopener">
+                <span class="contact__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </span>
+                <span>
+                  <span class="contact__title">Адрес</span>
+                  <span class="contact__value">г. Москва, ул. Удальцова, д. 40</span>
+                </span>
+              </a>
+              <a class="contact" href="tel:+74994323901">
+                <span class="contact__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </span>
+                <span>
+                  <span class="contact__title">Телефон отделения</span>
+                  <span class="contact__value">+7 (499) 432-39-01</span>
+                </span>
+              </a>
+              <a class="contact" href="mailto:moscow98@mossport.ru">
+                <span class="contact__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12a2 2 0 0 1-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </span>
+                <span>
+                  <span class="contact__title">Общая почта</span>
+                  <span class="contact__value">moscow98@mossport.ru</span>
+                </span>
+              </a>
+              <a class="contact" href="mailto:MarkovaNA1@dfks.mos.ru">
+                <span class="contact__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12a2 2 0 0 1-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </span>
+                <span>
+                  <span class="contact__title">Старший воспитатель ДО № 1</span>
+                  <span class="contact__value">Маркова Н. А. · MarkovaNA1@dfks.mos.ru</span>
+                </span>
+              </a>
+            </div>
+            <div class="contacts__map">
+              <iframe
+                title="Карта ДО № 1"
+                src="https://yandex.ru/map-widget/v1/?text=%D1%83%D0%BB.%20%D0%A3%D0%B4%D0%B0%D0%BB%D1%8C%D1%86%D0%BE%D0%B2%D0%B0%2C%2040%2C%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0&z=16"
+                loading="lazy"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Мобильный липкий CTA -->
+    <a
+      class="sticky-cta"
+      href="https://forms.gle/3SGP6vu5XRc3QVpL7"
+      target="_blank"
+      rel="noopener"
+      data-sticky-cta
+      hidden
+    >
+      Записаться в ДО № 1
+    </a>
+
+    <script src="js/main.js"></script>
   </body>
 </html>
